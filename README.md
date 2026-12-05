@@ -2,86 +2,162 @@
 
 ## 📌 Project Overview
 
-**FIFA World Cup Analytics** is an end-to-end data analytics project that explores the history of the FIFA World Cup from **1930 to 2022**, integrates **FIFA Rankings 2026**, and analyzes tournament performance through advanced data visualizations.
+FIFA World Cup Analytics is an end-to-end data analytics project that explores the history of the FIFA World Cup from **1930 to 2022**, integrates **FIFA Rankings 2026**, and uncovers trends through advanced visualizations and data storytelling.
 
-The project demonstrates a complete analytics workflow including:
+This project demonstrates:
 
-- Data cleaning and transformation
+- Data Cleaning & Transformation
 - Exploratory Data Analysis (EDA)
-- Statistical aggregation
-- Historical trend analysis
-- Sports data storytelling
-- Data visualization with Python
-- Portfolio-ready reporting
+- Sports Analytics
+- Statistical Aggregation
+- Data Visualization
+- Python Data Pipeline
+- Git & GitHub Best Practices
 
 ---
 
-## 🎯 Objectives
+# 📊 Project Preview
 
-This project aims to answer key questions such as:
+## 🏆 FIFA World Cup Titles by Nation
 
-- Which nations have won the most FIFA World Cups?
+![Top Champions](dashboard/assets/01_top_champions.png)
+
+---
+
+## 🥇 Top 10 Nations by Match Wins
+
+![Top Wins](dashboard/assets/06_top10_wins.png)
+
+---
+
+## ⚽ Total Goals Scored per FIFA World Cup
+
+![Goals per World Cup](dashboard/assets/03_goals_per_worldcup.png)
+
+---
+
+## 🌍 FIFA Ranking 2026 - Top 20 Teams
+
+![FIFA Ranking 2026](dashboard/assets/08_fifa_rankings_2026.png)
+
+---
+
+# 🎯 Project Objectives
+
+This project aims to answer the following questions:
+
+- Which countries have won the most FIFA World Cups?
 - How has the tournament evolved over time?
-- Which World Cups attracted the highest attendance?
-- Which countries have achieved the most match victories?
-- How has goal scoring changed across generations?
-- Which teams currently dominate the FIFA Rankings?
+- Which tournaments attracted the highest attendance?
+- Which nations accumulated the most victories?
+- How has goal scoring changed throughout history?
+- Who are the strongest FIFA-ranked teams in 2026?
 
 ---
 
-## 📊 Datasets
+# 📂 Dataset Description
 
-### World Cup History
+## 1. Historical Matches Dataset
 
-Contains information about every FIFA World Cup edition:
+**File**
 
-- Host nation
-- Champion
-- Runner-up
-- Number of teams
-- Attendance
-- Matches played
+```text
+matches_1930_2022.csv
+```
 
-### Match Results (1930–2022)
+Contains:
 
-Contains detailed match-level data:
-
-- Teams
+- Home Team
+- Away Team
 - Scores
 - Attendance
 - Venue
-- Round
-- Match statistics
+- Match Round
+- Match Officials
+- Year
+- Tournament Host
 
-### FIFA Ranking 2026
+**Total Matches**
 
-Latest FIFA rankings including:
-
-- Team ranking
-- FIFA points
-- Previous ranking
-- Association
-
-### World Cup 2026 Schedule
-
-Upcoming FIFA World Cup fixtures.
+```text
+964
+```
 
 ---
 
-## 🛠 Technologies Used
+## 2. FIFA World Cup Summary Dataset
 
-### Programming Language
+**File**
 
-- Python 3
+```text
+world_cup.csv
+```
 
-### Libraries
+Contains:
+
+- Year
+- Host
+- Champion
+- Runner-Up
+- Attendance
+- Number of Teams
+- Matches Played
+- Top Scorer
+
+---
+
+## 3. FIFA Rankings
+
+Files:
+
+```text
+fifa_ranking_2022-10-06.csv
+fifa_ranking_2026-06-08.csv
+```
+
+Contains:
+
+- Team
+- Rank
+- Points
+- Previous Rank
+- Association
+- Rated Matches
+
+---
+
+## 4. FIFA World Cup 2026 Schedule
+
+File:
+
+```text
+schedule_2026.csv
+```
+
+Contains:
+
+- Date
+- Match
+- Round
+- Referee
+- Teams
+
+---
+
+# 🛠 Technologies Used
+
+## Language
+
+- Python
+
+## Libraries
 
 - Pandas
 - NumPy
 - Matplotlib
 - Seaborn
 
-### Tools
+## Tools
 
 - Git
 - GitHub
@@ -89,7 +165,7 @@ Upcoming FIFA World Cup fixtures.
 
 ---
 
-## 📂 Project Structure
+# 📁 Project Structure
 
 ```text
 fifa-world-cup-analytics/
@@ -101,7 +177,9 @@ fifa-world-cup-analytics/
 ├── dashboard/
 │   └── assets/
 │
-├── reports/
+├── database/
+│   ├── create_tables.py
+│   └── load_postgres.py
 │
 ├── src/
 │   ├── transform.py
@@ -116,22 +194,24 @@ fifa-world-cup-analytics/
 
 # 🔄 Data Pipeline
 
-## 1. Data Extraction
+## Data Extraction
 
-Raw CSV files are loaded from:
+Raw data is loaded from:
 
 ```text
 data/raw/
 ```
 
-## 2. Data Cleaning
+---
+
+## Data Cleaning
 
 Cleaning operations include:
 
 - Missing value handling
-- Numeric conversion
+- Data type conversion
 - Feature engineering
-- Historical country name normalization
+- Historical country normalization
 
 Example:
 
@@ -139,17 +219,21 @@ Example:
 West Germany → Germany
 ```
 
-## 3. Data Processing
+---
 
-Processed datasets are exported to:
+## Data Transformation
+
+Processed datasets are stored in:
 
 ```text
 data/processed/
 ```
 
-## 4. Analysis & Visualization
+---
 
-Automated charts are generated and stored in:
+## Data Analysis & Visualization
+
+All charts are automatically generated and saved in:
 
 ```text
 dashboard/assets/
@@ -157,145 +241,113 @@ dashboard/assets/
 
 ---
 
-# 📈 Key Insights
-
-### 🏆 Brazil Dominates World Cup History
-
-Brazil remains the most successful nation in FIFA World Cup history with the highest number of titles and match victories.
-
----
-
-### 🌍 Continuous Tournament Expansion
-
-The World Cup expanded from:
-
-```text
-13 teams (1930)
-→
-32 teams (2022)
-```
-
-demonstrating FIFA's effort to make the competition increasingly global.
-
----
-
-### ⚽ Goal Scoring Has Evolved
-
-The most offensive edition occurred in:
-
-```text
-1954 World Cup
-```
-
-with the highest average goals per match.
-
----
-
-### 👥 Attendance Growth
-
-Modern FIFA World Cups consistently attract tens of thousands of spectators per match, highlighting the global popularity of football.
-
----
-
-# 📊 Visualizations
-
-The project generates eight professional charts:
-
----
+# 📈 Visualizations
 
 ## 1. FIFA World Cup Titles by Nation
 
-Shows the most successful national teams in tournament history.
+Shows the most successful countries in World Cup history.
 
-**File**
-
-```text
-01_top_champions.png
-```
+![Chart 1](dashboard/assets/01_top_champions.png)
 
 ---
 
 ## 2. Evolution of World Cup Participants
 
-Tracks the growth in participating teams across editions.
+Highlights the expansion of the competition from 1930 to 2022.
 
-**File**
-
-```text
-02_teams_evolution.png
-```
+![Chart 2](dashboard/assets/02_teams_evolution.png)
 
 ---
 
-## 3. Total Goals Scored per World Cup
+## 3. Total Goals Scored per FIFA World Cup
 
-Displays offensive production by tournament.
+Displays offensive production by tournament edition.
 
-**File**
-
-```text
-03_goals_per_worldcup.png
-```
+![Chart 3](dashboard/assets/03_goals_per_worldcup.png)
 
 ---
 
-## 4. Average Attendance per World Cup
+## 4. Average Attendance per FIFA World Cup
 
-Analyzes spectator attendance trends.
+Analyzes spectator attendance trends through time.
 
-**File**
-
-```text
-04_attendance_evolution.png
-```
+![Chart 4](dashboard/assets/04_attendance_evolution.png)
 
 ---
 
-## 5. Top 10 World Cups by Attendance
+## 5. Top 10 World Cups by Total Attendance
 
-Ranks the most attended FIFA World Cup editions.
+Ranks the most attended FIFA World Cup tournaments.
 
-**File**
-
-```text
-05_top_attendance_worldcups.png
-```
+![Chart 5](dashboard/assets/05_top_attendance_worldcups.png)
 
 ---
 
 ## 6. Top 10 Nations by Match Wins
 
-Highlights the most successful teams based on total match victories.
+Shows the countries with the highest number of victories.
 
-**File**
-
-```text
-06_top10_wins.png
-```
+![Chart 6](dashboard/assets/06_top10_wins.png)
 
 ---
 
 ## 7. Average Goals per Match
 
-Provides a normalized measure of offensive performance.
+Provides a normalized view of tournament offensive performance.
 
-**File**
-
-```text
-07_avg_goals_per_match.png
-```
+![Chart 7](dashboard/assets/07_avg_goals_per_match.png)
 
 ---
 
-## 8. FIFA Ranking 2026 – Top 20 Teams
+## 8. FIFA Ranking 2026 - Top 20 Teams
 
-Displays the strongest teams according to the latest FIFA rankings.
+Highlights the strongest FIFA-ranked teams ahead of future competitions.
 
-**File**
+![Chart 8](dashboard/assets/08_fifa_rankings_2026.png)
+
+---
+
+# 🔍 Key Insights
+
+### 🏆 Brazil Dominates World Cup History
+
+Brazil remains the most successful nation in terms of titles and overall victories.
+
+---
+
+### 🌍 The Tournament Has Expanded Significantly
+
+The competition evolved from:
 
 ```text
-08_fifa_rankings_2026.png
+13 teams in 1930
 ```
+
+to
+
+```text
+32 teams in 2022
+```
+
+with further expansion planned.
+
+---
+
+### ⚽ 1954 Was One of the Most Offensive Editions
+
+The 1954 FIFA World Cup recorded the highest average goals per match in tournament history.
+
+---
+
+### 👥 Attendance Reached Historic Levels
+
+Modern FIFA World Cups consistently attract millions of spectators worldwide.
+
+---
+
+### 📈 FIFA Rankings Reflect Modern Competitive Balance
+
+The latest rankings reveal a highly competitive international football landscape.
 
 ---
 
@@ -314,6 +366,7 @@ cd fifa-world-cup-analytics
 
 ```bash
 python3 -m venv venv
+
 source venv/bin/activate
 ```
 
@@ -327,7 +380,7 @@ pip install -r requirements.txt
 
 ---
 
-## Run Data Transformation
+## Transform Data
 
 ```bash
 python src/transform.py
@@ -347,26 +400,24 @@ python src/analysis.py
 
 | Metric | Value |
 |----------|----------|
-| World Cups Analysed | 22 |
+| World Cups Analyzed | 22 |
 | Historical Matches | 964 |
 | FIFA Teams Ranked | 211 |
-| Visualizations Generated | 8 |
-| Period Covered | 1930–2026 |
+| Visualizations | 8 |
+| Coverage Period | 1930–2026 |
 
 ---
 
 # 💡 Skills Demonstrated
 
-This project showcases practical skills in:
-
 - Data Cleaning
 - Data Transformation
+- Data Aggregation
 - Exploratory Data Analysis
-- Statistical Analysis
 - Sports Analytics
 - Data Visualization
-- Feature Engineering
 - Python Programming
+- ETL Concepts
 - Git Version Control
 - Data Storytelling
 
@@ -376,10 +427,14 @@ This project showcases practical skills in:
 
 **Alpha Diallo**
 
-Aspiring Data Engineer & Data Analyst passionate about building data-driven solutions, analytics projects, and interactive insights using Python.
+Aspiring Data Engineer & Data Analyst passionate about transforming data into actionable insights through analytics, automation, and visualization.
 
 ---
 
-## ⭐ If you found this project interesting
+## ⭐ Support
 
-Feel free to star the repository and connect with me on LinkedIn.
+If you enjoyed this project:
+
+- Star the repository ⭐
+- Connect with me on LinkedIn
+- Explore my other analytics projects
