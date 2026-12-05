@@ -185,6 +185,13 @@ Top-ranked nations according to FIFA Rankings 2026.
 
 ---
 
+# 📖 References
+
+- Kaggle: https://www.kaggle.com/datasets/piterfm/fifa-football-world-cup
+
+```
+---  
+
 # 🔍 Key Insights
 
 ### 🏆 Brazil Leads World Cup History
