@@ -185,7 +185,7 @@ Top-ranked nations according to FIFA Rankings 2026.
 
 ---
 
-# 📖 References
+## 📖 References
 
 - Kaggle: https://www.kaggle.com/datasets/piterfm/fifa-football-world-cup
 
